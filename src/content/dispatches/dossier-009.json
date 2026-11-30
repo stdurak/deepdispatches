@@ -1,1 +1,37 @@
-{}
+{
+"id": "dossier-009",
+"number": "DOSSIER #009",
+"slug": "africa-sinking-cities",
+"status": "PUBLISHED",
+"title": "Sinking Cities: Latent Flood Risk in Africa's Coastal Megacities",
+"subtitle": "Spaceborne InSAR radar reveals rapid vertical land motion in Alexandria, Lagos, and coastal urban centers far outpacing ocean warming alone.",
+"category": "COASTAL TELEMETRY",
+"date": "2026-11-30",
+"readTime": "6 MIN READ",
+"summary": "Local land subsidence—driven by groundwater extraction, sediment compaction, and rapid urbanization—is accelerating relative sea-level rise across Africa's coastal cities, exposing over 7 million people and ~$180 billion in assets by 2050.",
+"hero": {
+"videoSrc": "/africa-hero.mp4",
+"posterSrc": "/africa-hero-poster.jpg",
+"credits": "Tim Johnson and Vitalis Nwenyi via Pexels"
+},
+"keyMetrics": {
+"alexandriaSubsidenceMmYr": -6.0,
+"lagosSubsidenceMmYr": -5.0,
+"alexandriaRslrIncreasePct": 35.8,
+"exposedPeople2050": ">7 Million",
+"exposedAssets2050Usd": "~$180 Billion"
+},
+"references": [
+{
+"id": "01",
+"citation": "Dasho, O. A., Shirzaei, M., Ohenhen, L. O., Sherpa, S. F., and Almar, R. (2026). Sinking cities: Latent flood risk in Africa's coastal megacities. Science Advances.",
+"url": "https://www.science.org/doi/10.1126/sciadv.aeh6538"
+},
+{
+"id": "02",
+"citation": "Hero Video by Tim Johnson and Vitalis Nwenyi via Pexels.",
+"url": "https://www.pexels.com"
+}
+]
+}
+
