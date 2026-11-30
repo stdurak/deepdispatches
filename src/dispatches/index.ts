@@ -7,20 +7,17 @@ import IndoPacificDossier from './IndoPacificDossier';
 import PenguinDossier from './PenguinDossier';
 import LessepsianMigrationMap from './LessepsianMigrationMap';
 import BerkeleyOct2026Telemetry from './BerkeleyOct2026Telemetry';
-import StandardDossier from './StandardDossier';
+import AfricaSinkingCities from './AfricaSinkingCities'; // <-- YENİ EKLENDİ
 
+// 1. JSON dosyalarını otomatik olarak içe aktar (TinaCMS uyumlu)
 const modules = import.meta.glob<{ default: any }>('../content/dispatches/*.json', { eager: true });
 
-export const DISPATCHES = Object.entries(modules)
-  .map(([path, mod]) => {
-    const fileName = path.split('/').pop()?.replace('.json', '') || '';
-    return {
-      ...mod.default,
-      id: mod.default.dossierId || mod.default.id || fileName,
-    };
-  })
+// 2. JSON'ları okuyup bir diziye dönüştür ve tarihe göre yeniden eskiye sırala
+export const DISPATCHES = Object.values(modules)
+  .map((mod) => mod.default)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+// 3. BİLEŞEN KAYIT DEFTERİ (Hangi ID hangi bileşeni yükler?)
 export const DISPATCH_COMPONENTS: Record<string, ComponentType<{ article: any }>> = {
   'dossier-001': OrcaDossier,
   'dossier-002': PosidoniaDossier,
@@ -30,6 +27,5 @@ export const DISPATCH_COMPONENTS: Record<string, ComponentType<{ article: any }>
   'dossier-006': PenguinDossier,
   'dossier-007': LessepsianMigrationMap,
   'dossier-008': BerkeleyOct2026Telemetry,
+  'dossier-009': AfricaSinkingCities, // <-- YENİ EKLENDİ
 };
-
-export { StandardDossier };

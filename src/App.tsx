@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useParams, useNavigate, Link, useLocation } from 'react-router-dom';
 import { motion, type Variants } from 'framer-motion';
-import { DISPATCHES, DISPATCH_COMPONENTS, StandardDossier } from './dispatches';
+import { DISPATCHES, DISPATCH_COMPONENTS,} from './dispatches';
 type SortOption = 'latest' | 'popular' | 'oldest';
 
 const fadeUpVariant: Variants = {
@@ -276,7 +276,7 @@ function DispatchPage() {
   const [copied, setCopied] = useState(false);
 
   const article = DISPATCHES.find(d => d.id === id);
-  const DossierComponent = id ? (DISPATCH_COMPONENTS[id] || StandardDossier) : null;
+  const DossierComponent = id ? DISPATCH_COMPONENTS[id] : null;
 
   const copyLink = async () => {
     await navigator.clipboard.writeText(window.location.href);

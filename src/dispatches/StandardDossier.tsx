@@ -3,7 +3,6 @@ import { TinaMarkdown } from 'tinacms/dist/rich-text';
 export default function StandardDossier({ article }: { article: any }) {
   return (
     <>
-      {/* ARTICLE HEADER */}
       <div className="max-w-3xl mx-auto px-6 space-y-4">
         <div className="flex items-center gap-3 text-xs font-mono text-[#CCFF00]">
           <span>{article.number}</span>
@@ -33,7 +32,6 @@ export default function StandardDossier({ article }: { article: any }) {
         </div>
       </div>
 
-      {/* HERO COVER PHOTO */}
       {article.image && (
         <div className="max-w-5xl mx-auto px-4 md:px-6 mt-12">
           <div className="relative rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-[#081630] min-h-[350px] md:min-h-[550px] flex items-center justify-center">
@@ -52,7 +50,6 @@ export default function StandardDossier({ article }: { article: any }) {
         </div>
       )}
 
-      {/* RICH TEXT ARTICLE BODY */}
       <div className="max-w-3xl mx-auto px-6 prose prose-invert prose-lg text-slate-300 font-light leading-relaxed space-y-6 mt-12 pb-20 prose-headings:text-white prose-headings:font-bold prose-a:text-[#CCFF00] prose-strong:text-white prose-blockquote:border-l-[#CCFF00] prose-blockquote:text-slate-200">
         {article.body ? (
           <TinaMarkdown content={article.body} />
