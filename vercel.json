@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/dispatch/:slug",
+      "destination": "/api/og?slug=:slug"
+    },
+    {
       "source": "/((?!admin/).*)",
       "destination": "/index.html"
     }
