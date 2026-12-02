@@ -33,6 +33,11 @@ const DOSSIER_IMAGE_MAP: Record<string, string> = {
   'dossier-010': '/3d-hero-poster.webp',
 };
 
+function getDispatchKey(dispatch: unknown): string {
+  const item = dispatch as { id?: string; dossierId?: string; slug?: string };
+  return item.id || item.dossierId || item.slug || '';
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -227,12 +232,13 @@ function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {sortedDispatches.map((dispatch, index) => {
+              const dispatchKey = getDispatchKey(dispatch) || String(index);
               const posterSrc = getDispatchPoster(dispatch, index);
               const fallbackSrc = AVAILABLE_PUBLIC_IMAGES[index % AVAILABLE_PUBLIC_IMAGES.length];
 
               return (
                 <motion.article
-                  key={dispatch.id}
+                  key={dispatchKey}
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, margin: '-50px' }}
@@ -244,7 +250,7 @@ function HomePage() {
                       transition: { duration: 0.5, delay: Math.min(index * 0.08, 0.4) },
                     },
                   }}
-                  onClick={() => navigate(`/dispatch/${dispatch.id}`)}
+                  onClick={() => navigate(`/dispatch/${dispatchKey}`)}
                   className="group bg-[#081630]/55 hover:bg-[#081630] border border-slate-800/80 hover:border-[#CCFF00]/40 rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer flex flex-col justify-between shadow-lg backdrop-blur-sm hover:-translate-y-1"
                 >
                   <div>
@@ -407,8 +413,13 @@ function DispatchPage() {
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
 
-  const article = DISPATCHES.find((d) => d.id === id);
-  const DossierComponent = id ? DISPATCH_COMPONENTS[id] : null;
+  const article = DISPATCHES.find((d) => {
+    const item = d as { id?: string; dossierId?: string; slug?: string };
+    return item.id === id || item.dossierId === id || item.slug === id;
+  });
+
+  const lookupKey = getDispatchKey(article) || id;
+  const DossierComponent = lookupKey ? DISPATCH_COMPONENTS[lookupKey] : null;
 
   const copyLink = async () => {
     await navigator.clipboard.writeText(window.location.href);
