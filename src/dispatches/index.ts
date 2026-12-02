@@ -7,7 +7,8 @@ import IndoPacificDossier from './IndoPacificDossier';
 import PenguinDossier from './PenguinDossier';
 import LessepsianMigrationMap from './LessepsianMigrationMap';
 import BerkeleyOct2026Telemetry from './BerkeleyOct2026Telemetry';
-import AfricaSinkingCities from './AfricaSinkingCities'; // <-- YENİ EKLENDİ
+import AfricaSinkingCities from './AfricaSinkingCities'; 
+import ThreeDOceanTracking from './ThreeDOceanTracking';
 
 // 1. JSON dosyalarını otomatik olarak içe aktar (TinaCMS uyumlu)
 const modules = import.meta.glob<{ default: any }>('../content/dispatches/*.json', { eager: true });
@@ -27,5 +28,6 @@ export const DISPATCH_COMPONENTS: Record<string, ComponentType<{ article: any }>
   'dossier-006': PenguinDossier,
   'dossier-007': LessepsianMigrationMap,
   'dossier-008': BerkeleyOct2026Telemetry,
-  'dossier-009': AfricaSinkingCities, // <-- YENİ EKLENDİ
-};
+  'dossier-009': AfricaSinkingCities, 
+    'dossier-010': ThreeDOceanTracking,
+ };
