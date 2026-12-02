@@ -1,4 +1,4 @@
-import { ExternalLink, Waves, Maximize, ShieldAlert, Cpu, Clock } from 'lucide-react';
+import { ExternalLink, Waves, ShieldAlert, Cpu } from 'lucide-react';
 
 export default function ThreeDOceanTracking({ article }: { article: any }) {
   return (
