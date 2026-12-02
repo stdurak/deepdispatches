@@ -2,14 +2,14 @@ import { next } from '@vercel/edge';
 
 export const config = {
   // Linklerin bu yapıyla başladığından emin ol (örn: /dispatch/dossier-008)
-  matcher: '/dispatch/:path*', 
+  matcher: '/dispatch/:path*',
 };
 
 // Her bir dosya için özel bilgilerimizi tanımlıyoruz
 const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string }> = {
   'dossier-001': {
     title: 'Beyond Human Exceptionalism: 5 Mind-Bending Insights Into Orca Culture',
-    desc: 'What if intelligence isn\'t a ladder climbing toward humanity, but a vast, interconnected evolutionary tree?',
+    desc: "What if intelligence isn't a ladder climbing toward humanity, but a vast, interconnected evolutionary tree?",
     image: '/orca-cover.jpg',
   },
   'dossier-002': {
@@ -46,13 +46,18 @@ const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string 
     title: 'October 2026 Was the Warmest Month in 176 Years of Climate Records',
     desc: 'Berkeley Earth confirms a new all-time monthly anomaly record driven by record ocean warmth and a Super El Niño.',
     image: '/october-2026-heat-record-cover.jpg', // Eğer bu görsel yoksa varsayılan Orca çıkar
-  }
+  },
+  'dossier-010': {
+    title: 'Into the Deep 3D Ocean: Animal Oceanographers Are Rewriting Marine Science',
+    desc: "Equipping marine megafauna with multisensor tags is yielding mind-bending discoveries about animal behavior while providing critical insights into Earth's climate system.",
+    image: '/3d-hero-poster.webp',
+  },
 };
 
 export default async function middleware(request: Request) {
   const url = new URL(request.url);
   const id = url.pathname.split('/').pop() || '';
-  
+
   const data = DOSSIER_DATA[id];
 
   // Eğer url'deki id bizim listemizde yoksa varsayılan ana sayfayı göster
@@ -78,7 +83,7 @@ export default async function middleware(request: Request) {
     html = html.replace(/<meta property="og:description" content="[^"]*"/g, `<meta property="og:description" content="${data.desc}"`);
     html = html.replace(/<meta name="twitter:description" content="[^"]*"/g, `<meta name="twitter:description" content="${data.desc}"`);
 
-    // 3. Görselleri değiştir (Daha önce eklediğimiz özellik)
+    // 3. Görselleri değiştir
     html = html.replace(/<meta property="og:image" content="[^"]*"/g, `<meta property="og:image" content="${absoluteImageUrl}"`);
     html = html.replace(/<meta name="twitter:image" content="[^"]*"/g, `<meta name="twitter:image" content="${absoluteImageUrl}"`);
 
