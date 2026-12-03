@@ -1,7 +1,7 @@
 import { next } from '@vercel/edge';
 
 export const config = {
-  // Linklerin bu yapıyla başladığından emin ol (örn: /dispatch/dossier-008)
+  // Sadece /dispatch/ ile başlayan sayfalarda çalışır
   matcher: '/dispatch/:path*',
 };
 
@@ -23,7 +23,7 @@ const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string 
     image: '/lionfish-hero.jpg',
   },
   'dossier-004': {
-    title: 'The Ocean’s Double Agents: Split-Screen Camouflage...',
+    title: "The Ocean's Double Agents: Split-Screen Camouflage...",
     desc: 'Three hundred million years before human telecommunications, cuttlefish engineered a living, biophotonic equivalent.',
     image: '/cuttlefish-hero.jpg',
   },
@@ -35,7 +35,7 @@ const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string 
   'dossier-006': {
     title: 'Tracked Across the Southern Ocean: Young Emperor Penguins',
     desc: 'Satellite telemetry of 48 juveniles reveals a 1,500-kilometer open-ocean migration highway.',
-    image: '/penguin-hero.jpg', // Görselin gerçek adıyla değiştir
+    image: '/penguin-hero.jpg',
   },
   'dossier-007': {
     title: 'Mediterranean Sea Levantine Lessepsian Corridor',
@@ -45,7 +45,12 @@ const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string 
   'dossier-008': {
     title: 'October 2026 Was the Warmest Month in 176 Years of Climate Records',
     desc: 'Berkeley Earth confirms a new all-time monthly anomaly record driven by record ocean warmth and a Super El Niño.',
-    image: '/october-2026-heat-record-cover.jpg', // Eğer bu görsel yoksa varsayılan Orca çıkar
+    image: '/october-2026-heat-record-cover.jpg',
+  },
+  'dossier-009': {
+    title: 'Africa Faces New Threats: Sinking Megacities and the Hidden Floods',
+    desc: 'A landmark InSAR study reveals that localized land subsidence is amplifying flood risk in African coastal cities far beyond sea-level rise projections.',
+    image: '/africa-hero-poster.jpg', // EĞER BU GÖRSEL .WEBP İSE UZANTIYI DEĞİŞTİR
   },
   'dossier-010': {
     title: 'Into the Deep 3D Ocean: Animal Oceanographers Are Rewriting Marine Science',
@@ -54,8 +59,8 @@ const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string 
   },
   'dossier-011': {
     title: 'Earth Under Fire: Lightning Strikes Could Increase 140%, Study Finds',
-    desc: 'A new XGBoost machine learning model trained on high-resolution ground networks projects a ~30% increase in cloud-to-ground lightning per degree of global warming, with high-latitude regions facing a devastating surge in wildfire ignition risk.',
-    image: '/lightning-hero-poster.jpg',
+    desc: 'A new XGBoost machine learning model trained on high-resolution ground networks projects a ~30% increase in cloud-to-ground lightning per degree of global warming.',
+    image: '/lightning-hero-poster.jpg', // EĞER BU GÖRSEL .WEBP İSE UZANTIYI DEĞİŞTİR
   },
 };
 
@@ -70,8 +75,9 @@ export default async function middleware(request: Request) {
     return next();
   }
 
-  // Görselin tam (absolute) URL'sini oluştur
+  // Görselin ve sayfanın tam (absolute) URL'sini oluştur
   const absoluteImageUrl = `https://www.deepdispatches.com${data.image}`;
+  const pageUrl = `https://www.deepdispatches.com/dispatch/${id}`;
 
   try {
     // Vite'ın ürettiği ana index.html dosyasını çek
@@ -91,6 +97,10 @@ export default async function middleware(request: Request) {
     // 3. Görselleri değiştir
     html = html.replace(/<meta property="og:image" content="[^"]*"/g, `<meta property="og:image" content="${absoluteImageUrl}"`);
     html = html.replace(/<meta name="twitter:image" content="[^"]*"/g, `<meta name="twitter:image" content="${absoluteImageUrl}"`);
+
+    // 4. Sayfa URL'sini ve Tipini güncelle (Ekstra SEO ve Önizleme kalitesi için)
+    html = html.replace(/<meta property="og:url" content="[^"]*"/g, `<meta property="og:url" content="${pageUrl}"`);
+    html = html.replace(/<meta property="og:type" content="[^"]*"/g, `<meta property="og:type" content="article"`);
 
     // Botlara değiştirilmiş HTML'i sun
     return new Response(html, {
