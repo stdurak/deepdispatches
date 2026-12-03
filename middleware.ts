@@ -52,6 +52,11 @@ const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string 
     desc: "Equipping marine megafauna with multisensor tags is yielding mind-bending discoveries about animal behavior while providing critical insights into Earth's climate system.",
     image: '/3d-hero-poster.webp',
   },
+  'dossier-011': {
+    title: 'Earth Under Fire: Lightning Strikes Could Increase 140%, Study Finds',
+    desc: 'A new XGBoost machine learning model trained on high-resolution ground networks projects a ~30% increase in cloud-to-ground lightning per degree of global warming, with high-latitude regions facing a devastating surge in wildfire ignition risk.',
+    image: '/lightning-hero-poster.jpg',
+  },
 };
 
 export default async function middleware(request: Request) {
