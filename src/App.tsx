@@ -422,6 +422,47 @@ function DispatchPage() {
   const lookupKey = getDispatchKey(article) || id;
   const DossierComponent = lookupKey ? DISPATCH_COMPONENTS[lookupKey] : null;
 
+  useEffect(() => {
+    if (!article) return;
+
+    document.title = `${article.title} | Deep Dispatches`;
+
+    const key = getDispatchKey(article);
+    const item = article as {
+      hero?: { posterSrc?: string; image?: string };
+      image?: string;
+      posterSrc?: string;
+    };
+    const posterPath =
+      (key && DOSSIER_IMAGE_MAP[key]) ||
+      item.hero?.posterSrc ||
+      item.hero?.image ||
+      item.image ||
+      item.posterSrc ||
+      '/lightning-hero-poster.jpg';
+
+    const absoluteImageUrl = posterPath.startsWith('http')
+      ? posterPath
+      : `${window.location.origin}${posterPath}`;
+
+    const setMeta = (attr: 'name' | 'property', prop: string, content: string) => {
+      let el = document.querySelector(`meta[${attr}="${prop}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, prop);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMeta('name', 'description', article.summary);
+    setMeta('property', 'og:title', article.title);
+    setMeta('property', 'og:description', article.summary);
+    setMeta('property', 'og:image', absoluteImageUrl);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:image', absoluteImageUrl);
+  }, [article]);
+
   const copyLink = async () => {
     await navigator.clipboard.writeText(window.location.href);
     setCopied(true);
