@@ -12,7 +12,7 @@ export default function EarthUnderFire({ article }: { article: any }) {
       <section className="relative h-screen w-full flex items-end pb-24 px-6 md:px-16 overflow-hidden bg-[#02050f]">
         <video autoPlay loop muted playsInline poster="/lightning-hero-poster.jpg" className="absolute inset-0 w-full h-full object-cover opacity-60">
           {/* Video adı güncellendi */}
-          <source src="/lightning.mp4" type="video/mp4" />
+          <source src="/lightning-hero.mp4" type="video/mp4" />
         </video>
         
         <div className="absolute inset-0 bg-gradient-to-t from-[#051124] via-[#051124]/70 to-transparent" />
