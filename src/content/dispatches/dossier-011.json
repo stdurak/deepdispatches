@@ -1,0 +1,13 @@
+{
+  "id": "dossier-011",
+  "number": "DOSSIER #011",
+  "status": "CLIMATE TELEMETRY",
+  "title": "Earth Under Fire: Lightning Strikes Could Increase 140%, Study Finds",
+  "subtitle": "Advanced machine learning reveals that cloud-to-ground lightning will surge far more aggressively than previously estimated due to climate change.",
+  "readTime": "10 min read",
+  "category": "Atmospheric Physics & Climate Risk",
+  "date": "2026-12-03T00:00:00.000Z",
+  "views": 0,
+  "summary": "A new XGBoost machine learning model trained on high-resolution ground networks projects a ~30% increase in cloud-to-ground lightning per degree of global warming, with high-latitude regions facing a devastating surge in wildfire ignition risk.",
+  "image": "/lightning-hero-poster.jpg"
+}

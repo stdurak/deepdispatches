@@ -9,6 +9,7 @@ import LessepsianMigrationMap from './LessepsianMigrationMap';
 import BerkeleyOct2026Telemetry from './BerkeleyOct2026Telemetry';
 import AfricaSinkingCities from './AfricaSinkingCities'; 
 import ThreeDOceanTracking from './ThreeDOceanTracking';
+import EarthUnderFire from './EarthUnderFire';
 
 // 1. JSON dosyalarını otomatik olarak içe aktar (TinaCMS uyumlu)
 const modules = import.meta.glob<{ default: any }>('../content/dispatches/*.json', { eager: true });
@@ -29,5 +30,6 @@ export const DISPATCH_COMPONENTS: Record<string, ComponentType<{ article: any }>
   'dossier-007': LessepsianMigrationMap,
   'dossier-008': BerkeleyOct2026Telemetry,
   'dossier-009': AfricaSinkingCities, 
-    'dossier-010': ThreeDOceanTracking,
+  'dossier-010': ThreeDOceanTracking,
+ 'dossier-011': EarthUnderFire,
  };
