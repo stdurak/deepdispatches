@@ -31,7 +31,7 @@ const DOSSIER_IMAGE_MAP: Record<string, string> = {
   'dossier-008': '/volcano-tambora.jpg',
   'dossier-009': '/africa-hero-poster.jpg',
   'dossier-010': '/3d-hero-poster.webp',
-  'dossier-011': '/earth-under-fire.jpg',
+  'dossier-011': '/lightning-hero-poster.jpg',
 };
 
 function getDispatchKey(dispatch: unknown): string {
