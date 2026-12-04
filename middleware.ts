@@ -50,7 +50,7 @@ const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string 
   'dossier-009': {
     title: 'Africa Faces New Threats: Sinking Megacities and the Hidden Floods',
     desc: 'A landmark InSAR study reveals that localized land subsidence is amplifying flood risk in African coastal cities far beyond sea-level rise projections.',
-    image: '/africa-hero-poster.jpg', // EĞER BU GÖRSEL .WEBP İSE UZANTIYI DEĞİŞTİR
+    image: '/africa-hero-poster.jpg',
   },
   'dossier-010': {
     title: 'Into the Deep 3D Ocean: Animal Oceanographers Are Rewriting Marine Science',
@@ -60,12 +60,13 @@ const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string 
   'dossier-011': {
     title: 'Earth Under Fire: Lightning Strikes Could Increase 140%, Study Finds',
     desc: 'A new XGBoost machine learning model trained on high-resolution ground networks projects a ~30% increase in cloud-to-ground lightning per degree of global warming.',
-    image: '/lightning-hero-poster.jpg', // EĞER BU GÖRSEL .WEBP İSE UZANTIYI DEĞİŞTİR
-      'dossier-012': {
-    title: "UNESCO's 2026 Ocean Report: The World's 5th-Largest Economy Runs on Less Than 1% of Science Budgets",
-    desc: 'The Intergovernmental Oceanographic Commission (IOC) of UNESCO reveals a stark paradox: a multi-trillion dollar ocean economy is funded by less than 1% of national research budgets.',
-    image: '/unesco-ocean-cover.jpg', // Kapak görselinin gerçek adıyla eşleştiğinden emin ol
+    image: '/lightning-hero-poster.jpg',
   },
+  // İŞTE YENİ EKLENEN DOSYA BURADA:
+  'dossier-012': {
+    title: "UNESCO's 2026 Ocean Report: The World's 5th-Largest Economy Runs on Less Than 1% of Science Budgets",
+    desc: "The Intergovernmental Oceanographic Commission (IOC) of UNESCO reveals a stark paradox: a multi-trillion dollar ocean economy is funded by less than 1% of national research budgets.",
+    image: '/unesco-ocean-cover.jpg',
   },
 };
 
@@ -103,7 +104,7 @@ export default async function middleware(request: Request) {
     html = html.replace(/<meta property="og:image" content="[^"]*"/g, `<meta property="og:image" content="${absoluteImageUrl}"`);
     html = html.replace(/<meta name="twitter:image" content="[^"]*"/g, `<meta name="twitter:image" content="${absoluteImageUrl}"`);
 
-    // 4. Sayfa URL'sini ve Tipini güncelle (Ekstra SEO ve Önizleme kalitesi için)
+    // 4. Sayfa URL'sini ve Tipini güncelle
     html = html.replace(/<meta property="og:url" content="[^"]*"/g, `<meta property="og:url" content="${pageUrl}"`);
     html = html.replace(/<meta property="og:type" content="[^"]*"/g, `<meta property="og:type" content="article"`);
 
