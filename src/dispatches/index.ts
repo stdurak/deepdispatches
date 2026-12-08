@@ -11,6 +11,7 @@ import AfricaSinkingCities from './AfricaSinkingCities';
 import ThreeDOceanTracking from './ThreeDOceanTracking';
 import EarthUnderFire from './EarthUnderFire';
 import UnescoOceanReport from './UnescoOceanReport'; // <-- YENİ EKLENDİ
+import DeepSeaNodules from './DeepSeaNodules';
 
 // 1. JSON dosyalarını otomatik olarak içe aktar
 const modules = import.meta.glob<{ default: any }>('../content/dispatches/*.json', { eager: true });
@@ -33,5 +34,6 @@ export const DISPATCH_COMPONENTS: Record<string, ComponentType<{ article: any }>
   'dossier-009': AfricaSinkingCities,
   'dossier-010': ThreeDOceanTracking,
   'dossier-011': EarthUnderFire,
-  'dossier-012': UnescoOceanReport, // <-- YENİ EKLENDİ
+  'dossier-012': UnescoOceanReport,
+  'dossier-013': DeepSeaNodules,// Yeni eklenen dosya
 };

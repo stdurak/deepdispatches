@@ -68,6 +68,11 @@ const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string 
     desc: "The Intergovernmental Oceanographic Commission (IOC) of UNESCO reveals a stark paradox: a multi-trillion dollar ocean economy is funded by less than 1% of national research budgets.",
     image: '/unesco-ocean-cover.jpg',
   },
+    'dossier-013': {
+    title: 'The Secret Habitats Inside Deep-Sea Metals: 5 Counter-Intuitive Discoveries About Life in Abyssal Nodules',
+    desc: 'A groundbreaking study reveals that polymetallic nodules are not inert rocks, but porous, living micro-habitats housing unique evolutionary lineages.',
+    image: '/deepsea-hero.jpg', // Eğer kapak görselin .webp ise uzantısını değiştir
+  },
 };
 
 export default async function middleware(request: Request) {
