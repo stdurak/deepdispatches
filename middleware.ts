@@ -73,6 +73,11 @@ const DOSSIER_DATA: Record<string, { title: string; desc: string; image: string 
     desc: 'A groundbreaking study reveals that polymetallic nodules are not inert rocks, but porous, living micro-habitats housing unique evolutionary lineages.',
     image: '/deepsea-hero.jpg', // Eğer kapak görselin .webp ise uzantısını değiştir
   },
+    'dossier-014': {
+    title: "WHOI and KIMST Research Partnership Aims To Develop Heat-tolerant Kelp",
+    desc: "A $2.7 million international collaboration combining marine biology, engineering, and genomics to unlock climate-resilient kelp and advance seaweed farming.",
+    image: '/kelp-hero-poster.jpg',
+  },
 };
 
 export default async function middleware(request: Request) {
